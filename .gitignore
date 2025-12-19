@@ -1,0 +1,11 @@
+# Ignore all node modules everywhere
+node_modules/
+
+# Env files
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
