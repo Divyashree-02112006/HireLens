@@ -4,13 +4,13 @@ function History() {
   const [resumes, setResumes] = useState([]);
 
   const fetchHistory = async () => {
-    const res = await fetch("https://hirelens-7t0g.onrender.com/api/history");
+    const res = await fetch("${import.meta.env.VITE_BACKEND_URL}/api/history");
     const data = await res.json();
     setResumes(data);
   };
 
   const deleteResume = async (id) => {
-    await fetch(`https://hirelens-7t0g.onrender.com/api/history/${id}`, {
+    await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/history/${id}`, {
       method: "DELETE",
     });
     fetchHistory(); 

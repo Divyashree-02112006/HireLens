@@ -15,7 +15,7 @@ function Upload({ setResultData, goToResult }) {
 
     try {
       const res = await fetch(
-        "https://hirelens-7t0g.onrender.com/api/upload", 
+        "${import.meta.env.VITE_BACKEND_URL}/api/upload", 
         {
         method: "POST",
         body: formData,
