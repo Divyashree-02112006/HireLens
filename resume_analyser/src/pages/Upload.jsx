@@ -14,7 +14,9 @@ function Upload({ setResultData, goToResult }) {
     formData.append("resume", file);
 
     try {
-      const res = await fetch("http://localhost:5000/api/upload", {
+      const res = await fetch(
+        "https://hirelens-7t0g.onrender.com/api/upload", 
+        {
         method: "POST",
         body: formData,
       });
@@ -26,8 +28,8 @@ function Upload({ setResultData, goToResult }) {
         return;
       }
 
-      setResultData(data);   // IMPORTANT
-      goToResult();          // Navigate only after data is set
+      setResultData(data);   
+      goToResult();          
 
     } catch (err) {
       console.error(err);

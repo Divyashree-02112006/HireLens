@@ -4,16 +4,16 @@ function History() {
   const [resumes, setResumes] = useState([]);
 
   const fetchHistory = async () => {
-    const res = await fetch("http://localhost:5000/api/history");
+    const res = await fetch("https://hirelens-7t0g.onrender.com/api/history");
     const data = await res.json();
     setResumes(data);
   };
 
   const deleteResume = async (id) => {
-    await fetch(`http://localhost:5000/api/history/${id}`, {
+    await fetch(`https://hirelens-7t0g.onrender.com/api/history/${id}`, {
       method: "DELETE",
     });
-    fetchHistory(); // refresh list
+    fetchHistory(); 
   };
 
   useEffect(() => {
@@ -50,7 +50,7 @@ function History() {
 export default History;
 
 
-/* -------- HISTORY PAGE STYLES -------- */
+
 
 const container = {
   minHeight: "calc(100vh - 60px)",
@@ -60,7 +60,7 @@ const container = {
 };
 
 const card = {
-  width: "520px",
+  width: isMobile ? "92%" : "520px",
   padding: "30px",
   background: "rgba(255,255,255,0.15)",
   borderRadius: "18px",
@@ -80,8 +80,10 @@ const emptyText = {
 
 const row = {
   display: "flex",
+  flexDirection: isMobile ? "column" : "row",
+  alignItems: isMobile ? "flex-start" : "center",
   justifyContent: "space-between",
-  alignItems: "center",
+  gap: isMobile ? "10px" : "0",
   padding: "12px 15px",
   marginBottom: "12px",
   borderRadius: "12px",
