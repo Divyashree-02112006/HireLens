@@ -1,6 +1,8 @@
+import { isMobile } from "react-device-detect";
+
+
 function Result({ resultData, goToUpload }) {
 
-  // ✅ DEFINE FUNCTION FIRST
   const getFeedbackByScore = (score) => {
     if (score >= 90) {
       return [
@@ -29,11 +31,11 @@ function Result({ resultData, goToUpload }) {
     }
   };
 
-  // ✅ USE IT AFTER DEFINITION
+  
   const score = resultData?.score || 0;
   const suggestions = getFeedbackByScore(score);
 
-  /* DOWNLOAD FEEDBACK */
+  
   const downloadFeedback = () => {
     const content =
       `Resume Analysis Result\n\n` +
@@ -93,8 +95,7 @@ function Result({ resultData, goToUpload }) {
 
 export default Result;
 
-
-/* ---------- STYLES ---------- */
+const isMobile = window.innerWidth <= 768;
 
 const container = {
   height: "calc(100vh - 70px)",
@@ -104,7 +105,7 @@ const container = {
 };
 
 const card = {
-  width: "420px",
+  width: isMobile ? "90%" : "420px",
   padding: "30px",
   background: "rgba(255,255,255,0.15)",
   borderRadius: "16px",
@@ -130,6 +131,7 @@ const btnRow = {
   gap: "15px",
   marginTop: "20px",
   justifyContent: "center",
+  flexDirection: isMobile ? "column" : "row",
 };
 
 const btn = {

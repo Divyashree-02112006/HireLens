@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+
 function Upload({ setResultData, goToResult }) {
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState("");
@@ -14,9 +15,7 @@ function Upload({ setResultData, goToResult }) {
     formData.append("resume", file);
 
     try {
-      const res = await fetch(
-        "${import.meta.env.VITE_BACKEND_URL}/api/upload", 
-        {
+      const res = await fetch("${import.meta.env.VITE_BACKEND_URL}/api/upload", {
         method: "POST",
         body: formData,
       });

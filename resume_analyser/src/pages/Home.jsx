@@ -1,3 +1,6 @@
+import { isMobile } from "react-device-detect";
+
+
 function Home({ 
   goToLogin, 
   goToSignup, 
@@ -5,6 +8,8 @@ function Home({
   goToSkills, 
   isLoggedIn 
 }) {
+
+
 
   const handleResumeClick = () => {
     if (isLoggedIn) {
