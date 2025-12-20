@@ -95,7 +95,7 @@ function Result({ resultData, goToUpload }) {
 
 export default Result;
 
-const isMobile = window.innerWidth <= 768;
+
 
 const container = {
   height: "calc(100vh - 70px)",

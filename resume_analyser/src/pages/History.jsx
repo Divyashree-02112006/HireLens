@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import { isMobile } from "react-device-detect";
 function History() {
   const [resumes, setResumes] = useState([]);
 

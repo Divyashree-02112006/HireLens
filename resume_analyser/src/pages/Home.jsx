@@ -58,7 +58,7 @@ function Home({
 
 export default Home;
 
-const isMobile = window.innerWidth <= 768;
+
 
 const styles = {
   page: {
